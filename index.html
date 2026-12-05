@@ -1,13 +1,186 @@
----
-layout: default
-title: BCIRehab Lab
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alessandro Vato, Ph.D. · Biomedical Engineering · The Catholic University of America</title>
+<meta name="description" content="Alessandro Vato, Associate Professor of Biomedical Engineering at The Catholic University of America and director of the BCIRehab Lab: brain-computer interfaces for motor rehabilitation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#14213d;--ink-2:#3c4a66;--muted:#6b7488;--blue:#1f4e8c;--blue-deep:#0f2c55;--stone:#b9874f;--stone-soft:#f4ece1;--paper:#fbfaf7;--line:#e4e0d8;--card:#fff;--radius:14px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:16px}
+  a{color:var(--blue)} a:hover{color:var(--blue-deep)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 .5em}
+  h2{font-size:1.6rem}
+  .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:600;color:var(--stone);margin-bottom:6px}
 
-{% include home.html %}
-{% include projects.html %}
-{% include team.html %}
-{% include teaching.html %}
-{% include publications.html %}
-{% include news.html %}
+  header.top{background:var(--blue-deep);color:#fff}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  header.top .name{font-family:Fraunces,serif;font-weight:600;letter-spacing:.01em}
+  header.top nav a{color:#dfe7f3;text-decoration:none;font-size:.92rem;margin-left:18px}
+  header.top nav a:hover{color:#fff}
+  @media (max-width:640px){header.top nav{display:none}}
 
+  .hero{padding:64px 0 48px;border-bottom:1px solid var(--line)}
+  .hero .wrap{display:grid;grid-template-columns:220px 1fr;gap:44px;align-items:center}
+  .hero img{width:220px;height:220px;object-fit:cover;object-position:center top;border-radius:50%;box-shadow:0 18px 36px -18px rgba(20,33,61,.5)}
+  .hero h1{font-size:clamp(2rem,4.5vw,2.8rem);margin-bottom:.2em}
+  .hero .title{color:var(--ink-2);font-size:1.05rem;margin:0 0 18px}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .btn:hover{border-color:var(--blue);color:var(--blue)}
+  .btn.primary{background:var(--stone);border-color:var(--stone);color:#fff}
+  .btn.primary:hover{background:#a3743f;color:#fff}
+  @media (max-width:700px){.hero .wrap{grid-template-columns:1fr;gap:24px}.hero img{width:170px;height:170px}}
 
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  section.alt{background:var(--stone-soft)}
+  section p{color:var(--ink-2);max-width:72ch}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .tags span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.88rem;color:var(--ink-2)}
+
+  .lab{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+  .lab h3{font-size:1.25rem;margin-bottom:.3em}
+  .lab p{margin:0}
+  @media (max-width:640px){.lab{grid-template-columns:1fr}}
+
+  .courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .course{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .course .code{font-size:.82rem;font-weight:600;color:var(--stone)}
+  .course h3{font-size:1.05rem;margin:.2em 0 0}
+
+  .pubs{list-style:none;padding:0;margin:0}
+  .pubs li{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--ink-2)}
+  .pubs li:last-child{border-bottom:0}
+  .pubs .y{display:inline-block;background:var(--stone-soft);color:var(--ink);border-radius:6px;padding:0 6px;font-size:.8rem;font-weight:600;margin-right:6px}
+  .pubs .t{color:var(--ink);font-weight:600}
+  .pubs mark{background:none;color:var(--ink);font-weight:600}
+
+  .news{display:grid;gap:10px}
+  .news div{display:grid;grid-template-columns:140px 1fr;gap:16px}
+  .news time{font-size:.85rem;font-weight:600;color:var(--stone)}
+  @media (max-width:560px){.news div{grid-template-columns:1fr;gap:2px}}
+
+  dl.contact{display:grid;grid-template-columns:90px 1fr;gap:8px 16px;margin:0}
+  dl.contact dt{font-weight:600;color:var(--muted);font-size:.9rem}
+  dl.contact dd{margin:0;color:var(--ink-2)}
+
+  footer{padding:28px 0;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="name">Alessandro Vato</span>
+    <nav>
+      <a href="#about">About</a><a href="#lab">Lab</a><a href="#teaching">Teaching</a><a href="#publications">Publications</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <img src="images/vato.jpg" alt="Alessandro Vato">
+    <div>
+      <div class="eyebrow">Biomedical Engineering · Neurotechnology</div>
+      <h1>Alessandro Vato, Ph.D.</h1>
+      <p class="title">Associate Professor, Department of Biomedical Engineering<br>The Catholic University of America, Washington, DC<br>Director, <a href="https://bcirehab.net">BCIRehab Lab</a></p>
+      <div class="links">
+        <a class="btn primary" href="https://bcirehab.net">Lab website</a>
+        <a class="btn" href="https://publicationslist.org/alessandro.vato" target="_blank" rel="noopener">Publications</a>
+        <a class="btn" href="https://github.com/alessandrovato" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="mailto:vato@cua.edu">vato@cua.edu</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">About</div>
+    <h2>Engineering the dialogue between brains and machines</h2>
+    <p>Alessandro Vato is an electronic-biomedical engineer and neuroscientist whose research focuses on how neural circuits interact across different levels of organization. He develops experimental hardware and software tools, together with computational algorithms for neural data processing.</p>
+    <p>His work centers on closed-loop neuromodulation — from early studies of neural plasticity in electrically stimulated cultured networks to cortical micro-stimulation for closed-loop, bidirectional brain-machine interfaces — and now on brain-computer interfaces for motor rehabilitation.</p>
+    <div class="tags">
+      <span>Brain-computer interfaces</span><span>Stroke rehabilitation</span><span>Motor imagery decoding</span><span>qEEG biomarkers</span><span>Dry &amp; wireless EEG</span><span>Bidirectional brain-machine interfaces</span><span>Neural signal processing</span>
+    </div>
+  </div>
+</section>
+
+<section id="lab" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Research group</div>
+    <h2>BCIRehab Lab</h2>
+    <div class="lab">
+      <div>
+        <h3>Brain-Computer Interfaces for Rehabilitation Laboratory</h3>
+        <p>The lab develops brain-computer interfaces to help people recover motor function. Team, projects, news and resources are on the lab website.</p>
+      </div>
+      <a class="btn primary" href="https://bcirehab.net">Visit bcirehab.net →</a>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap">
+    <div class="eyebrow">Teaching</div>
+    <h2>Courses at CUA</h2>
+    <div class="courses">
+      <div class="course"><div class="code">BE 423 / 523</div><h3>Brain-Computer Interfaces for Neurorehabilitation</h3></div>
+      <div class="course"><div class="code">BE 413 / 513</div><h3>Biomedical Instrumentation</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="publications" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Research</div>
+    <h2>Selected publications</h2>
+    <ul class="pubs">
+      <li><span class="y">2025</span><span class="t">Motor imagery of usual walking and obstacle negotiation in early-stage Parkinson’s disease: An electroencephalographic study.</span> Putzolu M., Samogin J., Bonassi G., Cosentino C., Mezzarobba S., Botta A., Terranova S., Ravizzotti E., Mantini D., <mark>Vato A.</mark>, Pelosin E., Avanzino L. <em>Clinical Neurophysiology</em>. <a href="https://www.sciencedirect.com/science/article/pii/S1388245725008259" target="_blank" rel="noopener">Link</a></li>
+      <li><span class="y">2024</span><span class="t">Motor imagery ability scores are related to cortical activation during gait imagery.</span> Putzolu M., Samogin J., Bonassi G., Cosentino C., Mezzarobba S., Botta A., Avanzino L., Mantini D., <mark>Vato A.</mark>, Pelosin E. <em>Scientific Reports</em> 14.</li>
+      <li><span class="y">2022</span><span class="t">Neural oscillations during motor imagery of complex gait: an HdEEG study.</span> Putzolu M., Samogin J., Cosentino C., Mezzarobba S., Bonassi G., Lagravinese G., <mark>Vato A.</mark>, Mantini D., Avanzino L., Pelosin E. <em>Scientific Reports</em> 12, 4314.</li>
+      <li><span class="y">2016</span><span class="t">A bidirectional brain-machine interface featuring a neuromorphic hardware decoder.</span> Boi F., Moratis T., De Feo V., Diotalevi F., Bartolozzi C., Indiveri G., <mark>Vato A.</mark> <em>Frontiers in Neuroscience</em> 10, 563.</li>
+      <li><span class="y">2014</span><span class="t">A bidirectional brain-machine interface algorithm that approximates arbitrary force-fields.</span> <mark>Vato A.</mark>, Szymanski F.D., Semprini M., Mussa-Ivaldi F.A., Panzeri S. <em>PLoS One</em> 9(3), e91677.</li>
+      <li><span class="y">2012</span><span class="t">Shaping the dynamics of a bidirectional neural interface.</span> <mark>Vato A.</mark>, Semprini M., Maggiolini E., Szymanski F.D., Fadiga L., Panzeri S., Mussa-Ivaldi F.A. <em>PLoS Computational Biology</em> 8(7), e1002578.</li>
+    </ul>
+    <p style="margin-top:18px;font-size:.92rem">Complete list: <a href="https://publicationslist.org/alessandro.vato" target="_blank" rel="noopener">publicationslist.org/alessandro.vato</a></p>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="eyebrow">News</div>
+    <h2>Recent</h2>
+    <div class="news">
+      <div><time>April 2024</time><span>Selected as a recipient of the 2024 Burns Junior Faculty Fellowship.</span></div>
+      <div><time>August 2023</time><span>Appointed Associate Professor in the Department of Biomedical Engineering at CUA.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2>Get in touch</h2>
+    <dl class="contact">
+      <dt>Email</dt><dd><a href="mailto:vato@cua.edu">vato@cua.edu</a></dd>
+      <dt>Phone</dt><dd><a href="tel:+12023194285">+1 (202) 319-4285</a></dd>
+      <dt>Office</dt><dd>Pangborn Hall, Department of Biomedical Engineering<br>The Catholic University of America<br>620 Michigan Ave. NE, Washington, DC 20064</dd>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Alessandro Vato · <a href="https://bcirehab.net">BCIRehab Lab</a></div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
